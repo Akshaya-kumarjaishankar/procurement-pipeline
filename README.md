@@ -10,8 +10,8 @@ A Databricks pipeline that turns raw public purchase-order data into clean table
 | Clean table with standard supplier names (silver) | Done |
 | Data-quality checks | Done |
 | Supplier KPIs (gold) | Done |
-| One Databricks job that runs all steps | Next |
-| Feed the [procurement agent](https://github.com/Akshaya-kumarjaishankar/procurement-agent) | Planned |
+| One Databricks job that runs the steps in order | Done |
+| Feed the [procurement agent](https://github.com/Akshaya-kumarjaishankar/procurement-agent) | Next |
 
 ## The data
 
@@ -25,6 +25,9 @@ A Databricks pipeline that turns raw public purchase-order data into clean table
 | 2. Silver | `notebooks/02_silver.py` | `pipeline/silver.py` | Cleans dates, amounts and names |
 | 3. Quality | `notebooks/03_quality.py` | `pipeline/quality.py` | Stops the pipeline when the data looks wrong |
 | 4. Gold | `notebooks/04_gold.py` | `pipeline/gold.py` | Calculates the supplier KPIs with SQL |
+| 5. Export | `notebooks/05_export.py` | `pipeline/export.py` | Saves the clean table as one Parquet file |
+
+The job runs these steps in this order. Each step starts only when the one before it has succeeded, so bad data stops at the quality checks. The job has no schedule, because the uploaded file does not change by itself. The first four steps took about 75 seconds on December 27, 2026.
 
 The notebooks are short. The rules are in normal Python files, so they can be tested without Databricks.
 
@@ -54,7 +57,7 @@ For each supplier: ordered amount, share of the total, number of orders, average
 1. Download the data, for example with the download step of the [procurement agent](https://github.com/Akshaya-kumarjaishankar/procurement-agent).
 2. In Databricks, create the schema `procurement` in the catalog `workspace`, and a volume named `raw` in that schema.
 3. Upload `sf_purchase_orders_2026.csv` to the volume.
-4. Clone this repository as a Git folder and run the four notebooks in order.
+4. Clone this repository as a Git folder and create a job with the five notebooks in order, or run them one by one.
 
 The names of the catalog, schema and tables are in `pipeline/tables.py`.
 

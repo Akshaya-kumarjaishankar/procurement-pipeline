@@ -7,3 +7,5 @@ BRONZE = f"{SCHEMA}.bronze_purchase_orders"
 SILVER = f"{SCHEMA}.silver_purchase_orders"
 QUALITY = f"{SCHEMA}.quality_results"
 GOLD = f"{SCHEMA}.gold_supplier_kpis"
+
+EXPORT_FILE = "/Volumes/workspace/procurement/raw/purchase_orders_2026.parquet"
